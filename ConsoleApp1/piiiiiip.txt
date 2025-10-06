@@ -1,0 +1,33 @@
+// See https://aka.ms/new-console-template for more information
+Console.WriteLine("Hello, World!");
+
+namespace CardGames.SpasitePJ
+{
+    public abstract class card
+    {
+        public string Name { get; }
+        public int Cost { get; }
+        
+        public card(string name, int cost)
+        {
+            Name = name;
+            Cost = cost;
+        }
+    }
+
+    public class player
+    {
+        public string Name { get; }
+        public int HP { get; set; } = 20;
+        public int Attack { get; set; } = 1;
+
+        public Queue<card> Koloda { get; } = new Queue<card>();
+        public Stack<card> SbrosKart { get; } = new Stack<card>();
+
+        public player(string name)
+        {
+            Name = name;
+        }
+    }
+    
+}
