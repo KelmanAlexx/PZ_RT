@@ -1,73 +1,117 @@
 ﻿using System;
 
-// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!"); 
-
 namespace TesterGooglePixela.SpasitePJ
 {
-    enum Device
+    interface ITestable
     {
-        ComputerCoreUltra9_299,
-        iPhone27,
-        iPad27,
-        AppleTV27,
-        HomePod27,
-        SasungS90,
-        Xiaomi99SuperUltraProMaxPlusJ7500MegaPixels,
-        GooglePixelProXL,
-        GooglePixel13,
-        PocoX3ProC4Edition,
-        Printer,
-        Camera,
-        Router,
-        Scanner
+        void Test();
     }
-    enum TestResult
-    {
-        Passed,
-        Failed,
-        Error,
-        Detonated
-    }
-    
-    public class Devices
+    abstract class Device : ITestable
     {
         public string Name { get; set; }
-        public string IsWorking { get; protected set; }
+        public bool IsWorking { get; set; }
 
-        public Devices(string name, string work)
+        public Device(string name)
         {
             Name = name;
-            IsWorking = work;
+            IsWorking = true;
         }
+        
+        public abstract void Test();
 
-        public override string ToString()
+    }
+    
+    class Computer : Device
+    {
+        public Computer(string name) : base(name) { }
+
+        public override void Test()
         {
-            return $"{Name} (Статус: {IsWorking})";
+            Console.WriteLine("---");
+            Console.WriteLine($"Тестирую компьютер: {Name}");
+            if (new Random().Next(0, 5) == 0)
+            {
+                throw new Exception("ВИДЮХА СГОРЕЛА БЛЯЯЯЯЯЯ!");
+            }
+            Console.WriteLine("Компьютер с кайфом запускает танки.");
         }
     }
+    
+    class Phone : Device
+    {
+        public Phone(string name) : base(name) { }
 
+        public override void Test()
+        {
+            Console.WriteLine("---");
+            Console.WriteLine($"Тестирую смартфон: {Name}");
+            if (new Random().Next(0, 5) == 1)
+            {
+                throw new Exception("Смартфон сдетонировал!");
+            }
+            Console.WriteLine("Телефон запускает бравл старс.");
+        }
+    }
+    
+    class Camera : Device
+    {
+        public Camera(string name) : base(name) { }
+
+        public override void Test()
+        {
+            Console.WriteLine("---");
+            Console.WriteLine($"Тестирую камеру: {Name}");
+            if (new Random().Next(0, 5) == 2)
+            {
+                throw new Exception("Кто-то украл линзу.");
+            }
+            Console.WriteLine("Камера снимает и ладно.");
+        }
+    }
+    
+    class Scanner : Device
+    {
+        public Scanner(string name) : base(name) { }
+
+        public override void Test()
+        {
+            Console.WriteLine("---");
+            Console.WriteLine($"Тестирую сканер: {Name}");
+            if (new Random().Next(0, 5) == 3)
+            {
+                throw new Exception("Сканер выдаёт HTTP ошибку 418.");
+            }
+            Console.WriteLine("Сканер на чилле на расслабоне.");
+        }
+    }
+    
     class Program
     {
         static Random rnd = new Random();
-        private static List<Devices> deviceslist = new List<Devices>();
+        static List<Device> devices = new List<Device>()
+        {
+            new Computer("I5-14900KF Turbo-Boost+, GT 1030, 2GB RAM, Aerocool KSAS 200W"),
+            new Computer("Threadripper x99, RTX 5090TI, 128GB RAM, Aerocool KSAS 1000W"),
+            new Phone("Poco X6 Pro Max Plus x Minecraft Pocrt Edition 1.7.2 edition pro max 199mp"),
+            new Phone("iPhone 27 Pro Max Air Plus"),
+            new Camera("Canon x300 GTS"),
+            new Scanner("Сканер в офисе Трампа")
+        };
         public static void Main()
         {
-            var devices = Enum.GetValues<Device>();
-            
-            var result = Enum.GetValues<TestResult>();
-
-            foreach (var p in Enum.GetValues(typeof(Device)))
+            foreach (var device in devices)
             {
-                var RandomResult = result[rnd.Next(result.Length)];
-                string res = RandomResult.ToString();
-                deviceslist.Add(new Devices(p.ToString(), res));
+                try
+                {
+                    device.Test();
+                }
+                catch (Exception ex)
+                {
+                    device.IsWorking = false;
+                    Console.WriteLine($"Ошибка при тесте {device.Name}: {ex.Message}");
+                }
             }
-
-            foreach (var d in deviceslist)
-            {
-                Console.WriteLine(d.Name + " - " + d.IsWorking);
-            }
+            Console.WriteLine("---");
         }
     }
 }
