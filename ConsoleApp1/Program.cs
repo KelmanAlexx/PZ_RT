@@ -29,24 +29,44 @@ namespace TesterGooglePixela.SpasitePJ
         Error,
         Detonated
     }
+    
+    public class Devices
+    {
+        public string Name { get; set; }
+        public string IsWorking { get; protected set; }
+
+        public Devices(string name, string work)
+        {
+            Name = name;
+            IsWorking = work;
+        }
+
+        public override string ToString()
+        {
+            return $"{Name} (Статус: {IsWorking})";
+        }
+    }
 
     class Program
     {
         static Random rnd = new Random();
-
+        private static List<Devices> deviceslist = new List<Devices>();
         public static void Main()
         {
             var devices = Enum.GetValues<Device>();
             
             var result = Enum.GetValues<TestResult>();
 
-            for (int i = 0; i < 10; i++)
+            foreach (var p in Enum.GetValues(typeof(Device)))
             {
-                var RandomDevice = devices[rnd.Next(devices.Length)];
                 var RandomResult = result[rnd.Next(result.Length)];
-                var res = RandomResult;
-                var dev = RandomDevice;
-                Console.WriteLine($"{dev} - {res}");
+                string res = RandomResult.ToString();
+                deviceslist.Add(new Devices(p.ToString(), res));
+            }
+
+            foreach (var d in deviceslist)
+            {
+                Console.WriteLine(d.Name + " - " + d.IsWorking);
             }
         }
     }
